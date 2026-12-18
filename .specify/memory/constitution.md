@@ -85,8 +85,39 @@
   testáveis.
 - O plano deve verificar explicitamente a conformidade com esta constituição e registrar a
   justificativa de cada desvio.
-- Manter uma feature por branch e usar commits pequenos e atômicos seguindo Conventional Commits.
 - Concluir uma feature somente com os testes passando e o contrato OpenAPI atualizado.
+
+### Gitflow e Spec Kit
+
+Adotamos o Gitflow para separar a integração diária das versões de produção
+e garantir que correções urgentes também cheguem à próxima versão.
+
+- Manter `main` como histórico de produção e `develop` como base de integração.
+- Antes de iniciar uma especificação, atualizar `develop` com `origin/develop`
+  e confirmar que ela é a branch ativa. Se a base estiver incorreta, interromper
+  a criação e informar o motivo, sem trocar de branch automaticamente.
+- Usar `speckit-specify` para criar uma branch por feature, com número sequencial
+  e descrição curta, como `feature/001-cadastro-produtos`. Manter o mesmo número
+  na especificação. Integrar a feature em `develop` por pull request (PR).
+- Usar `speckit-clarify` antes do plano quando houver dúvidas e
+  `speckit-analyze` antes da implementação para conferir a consistência dos artefatos.
+- Criar `release/X.Y.Z` a partir de `develop` para estabilizar uma versão.
+  Limitar as mudanças a correções e preparação da publicação.
+- Criar `hotfix/X.Y.Z` a partir de `main` para correções urgentes em produção.
+  Incluir um teste de regressão que reproduza o problema.
+- Para releases e hotfixes, abrir PR para `main`, marcar o commit publicado com
+  a tag `vX.Y.Z` e reintegrar as mudanças em `develop` por PR antes de encerrar
+  a branch. A criação dessas branches e a publicação são operações explícitas.
+
+### Commits e revisão
+
+- Fazer commits pequenos e atômicos seguindo Conventional Commits, com escopo
+  opcional, como `feat(estoque): registra entrada de produto`.
+- Proteger `main` e `develop` contra pushes diretos. Exigir revisão e aprovação
+  das verificações de CI antes do merge, incluindo os testes e as verificações
+  de qualidade desta constituição.
+- Na revisão, conferir a origem e o destino do PR, os critérios de aceite,
+  os resultados dos testes e o impacto no contrato da API.
 
 ## Governança
 
@@ -103,4 +134,4 @@ conforme o impacto da mudança.
 - **MINOR** — Adição de princípio ou seção, ou ampliação substancial das orientações.
 - **PATCH** — Esclarecimento ou correção de redação sem mudança de significado.
 
-**Versão:** 1.0.0 | **Ratificada:** 2026-12-18 | **Última emenda:** 2026-12-18
+**Versão:** 1.1.0 | **Ratificada:** 2026-12-18 | **Última emenda:** 2026-12-18
